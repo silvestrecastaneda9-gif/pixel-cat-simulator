@@ -387,3 +387,4 @@ audioBtn.addEventListener('click', () => {
         clearInterval(bgmInterval);
     }
 });
+ 
