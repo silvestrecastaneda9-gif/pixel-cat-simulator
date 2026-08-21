@@ -1,0 +1,304 @@
+body {
+    background-color: #2b2633;
+    color: #f7f0eb;
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    user-select: none;
+    transition: background-color 0.3s ease;
+}
+
+/* Theme variations */
+body.theme-purple { background-color: #2b2633; }
+body.theme-pink { background-color: #3b232e; }
+body.theme-green { background-color: #233b2e; }
+body.theme-blue { background-color: #232d3b; }
+body.theme-yellow { background-color: #3b3723; }
+
+/* Top Navigation Buttons */
+.top-nav {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.nav-btn {
+    background-color: #ffb7c5;
+    border: 4px solid #4a3b32;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.55rem;
+    padding: 8px 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #4a3b32;
+    color: #2b2633;
+}
+.nav-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #4a3b32;
+}
+
+/* Sliding Drawers */
+.drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 340px;
+    height: 100%;
+    background-color: #3b3242;
+    border-right: 6px solid #4a3b32;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease-in-out;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.drawer.closed {
+    transform: translateX(-100%);
+}
+
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #4a3b32;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.shop-header h3 {
+    font-size: 0.65rem;
+    color: #ffb7c5;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #ffb7c5;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.shop-greeting {
+    font-size: 0.45rem;
+    color: #a8dadc;
+    background-color: #2b2633;
+    border: 3px solid #4a3b32;
+    padding: 8px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Two-column shop layout */
+.shop-columns {
+    display: flex;
+    gap: 10px;
+}
+
+.shop-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.shop-col h4 {
+    font-size: 0.5rem;
+    color: #ffd700;
+    margin: 0 0 5px 0;
+    text-align: center;
+}
+
+.shop-btn {
+    background-color: #ffd700;
+    border: 3px solid #4a3b32;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    padding: 8px 4px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #4a3b32;
+    color: #2b2633;
+    line-height: 1.3;
+    text-align: center;
+    width: 100%;
+}
+
+.shop-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #4a3b32;
+}
+
+.shop-btn:disabled {
+    background-color: #555;
+    color: #888;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Settings Sections */
+.settings-section {
+    margin-bottom: 20px;
+    background-color: #2b2633;
+    border: 3px solid #4a3b32;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.settings-section h4 {
+    font-size: 0.55rem;
+    color: #ffd700;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.control-group {
+    font-size: 0.45rem;
+    color: #a8dadc;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.control-group input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+}
+
+.settings-action-btn {
+    background-color: #ffb7c5;
+    border: 3px solid #4a3b32;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.5rem;
+    padding: 8px;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #4a3b32;
+    color: #2b2633;
+}
+.settings-action-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #4a3b32;
+}
+
+.theme-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.theme-btn {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #4a3b32;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 2px 0 #4a3b32;
+}
+.theme-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 #4a3b32;
+}
+
+/* Main Display Elements */
+h1 {
+    font-size: 1.1rem;
+    color: #ffb7c5;
+    margin-bottom: 8px;
+    text-align: center;
+    text-shadow: 2px 2px #000;
+}
+
+#counter {
+    font-size: 0.85rem;
+    color: #ffd700;
+    margin-bottom: 6px;
+    text-shadow: 2px 2px #000;
+}
+
+#comboDisplay {
+    font-size: 0.65rem;
+    color: #ff69b4;
+    margin-bottom: 6px;
+    text-shadow: 1px 1px #000;
+}
+
+#titleDisplay {
+    font-size: 0.55rem;
+    color: #00ffcc;
+    margin-bottom: 12px;
+    text-shadow: 1px 1px #000;
+}
+
+#message {
+    height: 25px;
+    font-size: 0.6rem;
+    color: #a8dadc;
+    margin-bottom: 15px;
+    text-align: center;
+    padding: 0 10px;
+}
+
+.cat-container {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.05s ease;
+    margin-bottom: 20px;
+}
+
+.cat-container:active {
+    transform: scale(0.92);
+}
+
+.cat-box {
+    width: 160px;
+    height: 160px;
+    background-color: #ffdfba;
+    border: 6px solid #4a3b32;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    box-shadow: 0 8px 0 #4a3b32;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg) scale(1.1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1.1); }
+}
+
+.spinning {
+    animation: spin 0.5s ease-in-out;
+}
+
+.popup-text {
+    position: absolute;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    font-weight: bold;
+    animation: floatUp 0.8s ease-out forwards;
+    pointer-events: none;
+    text-shadow: 2px 2px #000;
+}
+
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-70px) scale(1.2); }
+}

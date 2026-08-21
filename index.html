@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Cat Petting Simulator 🐾</title>
+    <!-- Retro pixel font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="appBody">
+
+    <!-- Top Left Buttons -->
+    <div class="top-nav">
+        <button id="openShopBtn" class="nav-btn">🛒 Shop</button>
+        <button id="openSettingsBtn" class="nav-btn">⚙️ Settings</button>
+    </div>
+
+    <!-- Sliding Shop Drawer (Two-Column Layout) -->
+    <div id="shopDrawer" class="drawer closed">
+        <div class="shop-header">
+            <h3>🐾 Meowth's Emporium</h3>
+            <button id="closeShopBtn" class="close-btn">✖</button>
+        </div>
+        <div id="shopGreeting" class="shop-greeting">"Welcome, traveler! Got fish?"</div>
+        
+        <div class="shop-columns">
+            <!-- Left Side: Idle / Per Second Upgrades -->
+            <div class="shop-col">
+                <h4>Per Second</h4>
+                <button id="buyAuto" class="shop-btn" disabled>Auto-Patter (+1/s)<br>Cost: <span id="autoCost">15</span></button>
+                <button id="buyScroller" class="shop-btn" disabled>Golden Scroller (+2/s)<br>Cost: <span id="scrollCost">150</span></button>
+                <button id="buyLaser" class="shop-btn" disabled>Laser Pointer (+5/s)<br>Cost: <span id="laserCost">500</span></button>
+            </div>
+            <!-- Right Side: Base Power Upgrades -->
+            <div class="shop-col">
+                <h4>Base Power</h4>
+                <button id="buyMultiplier" class="shop-btn" disabled>Catnip (+1 Base)<br>Cost: <span id="multCost">50</span></button>
+                <button id="buyYarn" class="shop-btn" disabled>Super Yarn (+3 Base)<br>Cost: <span id="yarnCost">300</span></button>
+                <button id="buyFish" class="shop-btn" disabled>Golden Fish (+10 Base)<br>Cost: <span id="fishCost">1000</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sliding Settings Drawer -->
+    <div id="settingsDrawer" class="drawer closed">
+        <div class="shop-header">
+            <h3>⚙️ Settings</h3>
+            <button id="closeSettingsBtn" class="close-btn">✖</button>
+        </div>
+
+        <div class="settings-section">
+            <h4>🎵 Audio Controls</h4>
+            <div class="control-group">
+                <label>BGM / Sound Volume:</label>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.5">
+            </div>
+            <button id="audioBtn" class="settings-action-btn">🎵 Toggle BGM</button>
+        </div>
+
+        <div class="settings-section">
+            <h4>🎨 Background Theme</h4>
+            <div class="theme-buttons">
+                <button class="theme-btn" data-theme="purple" style="background-color: #2b2633;"></button>
+                <button class="theme-btn" data-theme="pink" style="background-color: #3b232e;"></button>
+                <button class="theme-btn" data-theme="green" style="background-color: #233b2e;"></button>
+                <button class="theme-btn" data-theme="blue" style="background-color: #232d3b;"></button>
+                <button class="theme-btn" data-theme="yellow" style="background-color: #3b3723;"></button>
+            </div>
+        </div>
+    </div>
+
+    <h1>Pixel Cat Petting Simulator</h1>
+    <div id="counter">Total Pets: 0</div>
+    <div id="comboDisplay">Combo: x1</div>
+    <div id="titleDisplay">Title: Novice Petters</div>
+    <div id="message">Give the kitty some headpats!</div>
+
+    <div class="cat-container" id="cat">
+        <div class="cat-box" id="catVisual">🐱</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
